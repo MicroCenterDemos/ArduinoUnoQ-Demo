@@ -19,6 +19,31 @@ if [ "${XDG_SESSION_TYPE:-}" = "x11" ]; then
 fi
 ```
 
+
+```bash
+sudo reboot
+```
+
+then after reboot verify:
+
+
+```bash
+echo "===== SYSTEM SLEEP ====="
+systemctl is-enabled sleep.target suspend.target hibernate.target hybrid-sleep.target
+
+echo "===== DISPLAY SESSION ====="
+echo "${XDG_SESSION_TYPE:-unknown}"
+
+echo "===== DISPLAY POWER ====="
+xset q 2>&1 | grep -A 4 'DPMS'
+
+echo "===== XFCE POWER SETTINGS ====="
+xfconf-query -c xfce4-power-manager -lv 2>&1
+
+echo "===== AUTOSTART ====="
+ls -l ~/.config/autostart/noblank.desktop
+```
+
 should output the following:
 
 ```bash

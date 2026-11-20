@@ -47,12 +47,23 @@ ls -l ~/.config/autostart/noblank.desktop
 should output the following:
 
 ```bash
-echo "===== VERIFICATION ====="
-echo "Suspend: $(systemctl is-enabled suspend.target)"
-echo "Lock on suspend: $(xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/lock-screen-suspend-hibernate)"
-echo "Session lock: $(xfconf-query -c xfce4-session -p /shutdown/LockScreen)"
-echo "Autostart: $(test -f ~/.config/autostart/noblank.desktop && echo configured || echo missing)"
-if [ "${XDG_SESSION_TYPE:-}" = "x11" ]; then
-    xset q | grep -A 3 'DPMS'
-fi
+===== SYSTEM SLEEP =====
+masked
+masked
+masked
+masked
+
+===== DISPLAY SESSION =====
+x11
+
+===== DISPLAY POWER =====
+DPMS (Energy Star):
+  Standby: 0    Suspend: 0    Off: 0
+  DPMS is Disabled
+
+===== XFCE POWER SETTINGS =====
+/xfce4-power-manager/lock-screen-suspend-hibernate  false
+
+===== AUTOSTART =====
+-rw-r--r-- 1 arduino arduino 173 Nov 20 13:30 /home/arduino/.config/autostart/noblank.desktop
 ```
